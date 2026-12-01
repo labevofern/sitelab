@@ -524,6 +524,8 @@
             --btn-bg:rgba(255,255,255,0.95); --btn-hover:rgba(76,175,80,0.15);
         }
         body.light-mode .card, body.light-mode .info-box, body.light-mode .repository-cta, body.light-mode .feature, body.light-mode .guide-steps li { background: rgba(255,255,255,0.78); }
+        body.light-mode header h1, body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode .card h4 { color: #083912; }
+        body.light-mode .eyebrow { color: #315536; }
         body.light-mode .btn { color: #1b2e1d; }
         body.light-mode .btn-primary { color: #fff; }
         body.light-mode .steps strong, body.light-mode .guide-steps strong, body.light-mode .guide-note strong { color: #18311d; }
@@ -531,6 +533,8 @@
         body.light-mode .feature i, body.light-mode .requirements a:not(.btn) { color: #1b6d22; }
         body.light-mode .guide-note { background: rgba(255,179,0,0.14); }
         body.light-mode code { color: #16491b; background: rgba(76,175,80,0.1); }
+        body.light-mode .guide-icon { color: #145a15; }
+        body.light-mode .footer-link, body.light-mode footer { color: #fff; }
         body.light-mode .nav-btn { color: #2f3e2f; }
         body.light-mode .nav-btn:hover, body.light-mode .nav-btn.active { color: #145a15; }
         body.light-mode #theme-toggle {
@@ -552,16 +556,8 @@
             .cards, .how-it-works, .repository-cta { grid-template-columns: 1fr; }
             .repository-cta .btn { width: 100%; }
         }
-        @media (max-width: 700px) {
+        @media (max-width: 768px) {
             #hamburger-btn { display: block; }
-            nav {
-                display: none;
-                flex-direction: column;
-                align-items: center;
-                border-radius: 0 0 16px 16px;
-                padding: 0.8rem 0;
-            }
-            nav.open { display: flex; }
             .tab-content { padding: 1.5rem 1rem; margin-top: 1.2rem; }
             .feature-strip { grid-template-columns: 1fr; gap: 0.6rem; }
             .feature { justify-content: flex-start; min-height: 48px; }
@@ -573,6 +569,16 @@
     <link rel="stylesheet" href="site-theme-toggle.css">
 </head>
 <body>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('site-theme');
+            if (savedTheme ? savedTheme === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches) {
+                document.body.classList.add('light-mode');
+            }
+        } catch (error) {
+            if (window.matchMedia('(prefers-color-scheme: light)').matches) document.body.classList.add('light-mode');
+        }
+    </script>
     <canvas id="particle-canvas"></canvas>
 
     <header>
@@ -686,6 +692,10 @@
             const icon = hamburgerBtn.querySelector('i');
             const themeToggle = document.getElementById('theme-toggle');
             const themeIcon = themeToggle.querySelector('i');
+            const isLight = document.body.classList.contains('light-mode');
+            themeToggle.setAttribute('aria-pressed', String(isLight));
+            themeToggle.setAttribute('aria-label', isLight ? 'Enable dark mode' : 'Enable light mode');
+            themeIcon.className = isLight ? 'fas fa-sun' : 'fas fa-moon';
 
             hamburgerBtn.addEventListener('click', () => {
                 nav.classList.toggle('open');
@@ -700,6 +710,7 @@
                 themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
                 themeToggle.setAttribute('aria-label', isLight ? 'Enable dark mode' : 'Enable light mode');
                 themeIcon.className = isLight ? 'fas fa-sun' : 'fas fa-moon';
+                try { localStorage.setItem('site-theme', isLight ? 'light' : 'dark'); } catch (error) {}
             });
 
         });

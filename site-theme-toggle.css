@@ -1,4 +1,16 @@
 /* Shared theme-toggle appearance used by every page. */
+body.light-mode p,
+body.light-mode li,
+body.light-mode label,
+body.light-mode legend,
+body.light-mode small,
+body.light-mode figcaption,
+body.light-mode dt,
+body.light-mode dd,
+body.light-mode blockquote {
+    color: #18311d;
+}
+
 #theme-toggle {
     position: fixed;
     top: 15px;
@@ -64,6 +76,50 @@ body.light-mode #theme-toggle:focus-visible {
 }
 
 @media (max-width: 768px) {
+    body nav {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        width: 70%;
+        height: 100vh;
+        margin: 0;
+        padding: 60px 0 0;
+        box-sizing: border-box;
+        z-index: 1000;
+        transition: left 0.3s ease-in-out;
+    }
+
+    body nav.open {
+        left: 0;
+    }
+
+    body nav .nav-btn {
+        width: 100%;
+        margin: 0;
+        padding: 1rem 1.5rem;
+        box-sizing: border-box;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    body nav .nav-btn:last-child {
+        border-bottom: none;
+    }
+
+    body nav .nav-btn::after {
+        display: none;
+    }
+
+    body nav .nav-btn.active,
+    body nav .nav-btn:hover {
+        background: rgba(76, 175, 80, 0.2);
+        color: #fff;
+    }
+
     #theme-toggle {
         top: 70px;
         right: 20px;

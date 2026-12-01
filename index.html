@@ -705,6 +705,16 @@
     <link rel="stylesheet" href="site-theme-toggle.css">
 </head>
 <body>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('site-theme');
+            if (savedTheme ? savedTheme === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches) {
+                document.body.classList.add('light-mode');
+            }
+        } catch (error) {
+            if (window.matchMedia('(prefers-color-scheme: light)').matches) document.body.classList.add('light-mode');
+        }
+    </script>
     <!-- # Cabeçalho com logo e título -->
     <header>
         <img src="imagens/capa_lab.png" alt="Logo Samambaia" class="logo">

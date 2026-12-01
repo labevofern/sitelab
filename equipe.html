@@ -485,6 +485,16 @@
     <link rel="stylesheet" href="site-theme-toggle.css">
 </head>
 <body>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('site-theme');
+            if (savedTheme ? savedTheme === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches) {
+                document.body.classList.add('light-mode');
+            }
+        } catch (error) {
+            if (window.matchMedia('(prefers-color-scheme: light)').matches) document.body.classList.add('light-mode');
+        }
+    </script>
   <header>
     <img src="imagens/capa_lab.png" alt="Fern Logo" class="logo">
     <h1>Fern and Lycophyte Evolution Lab</h1>
@@ -564,23 +574,6 @@
       </div>
     </div>
 
-    <div class="team-member">
-      <div class="team-photo-container">
-        <img src="imagens/lucas.gif" class="team-photo">
-        <div class="team-icons">
-          <a href="mailto:lucaslima1618@gmail.com" title="E-mail"><i class="fa-solid fa-envelope"></i></a> 
-          <a href="http://lattes.cnpq.br/7370603565698856" target="_blank" title="Lattes CV"><i class="fa-solid fa-graduation-cap"></i></a>
-          <a href="https://www.researchgate.net/profile/Lucas-Lima-27" title="ResearchGate" target="_blank"><i class="fa-brands fa-researchgate"></i></a>
-        </div>
-      </div>
-      <div class="team-info">
-        <div class="team-name">Dr. Lucas V. lima | Federal University of Itajubá (UNIFEI)</div>
-        <div class="team-area">Taxonomy, systematics, and cytogenetics of ferns and lycophytes</div>
-        <div class="team-description">
-          Graduated in Biological Sciences from the Federal University of Juiz de Fora, with a master's and doctorate in Plant Biology from the Federal University of Minas Gerais. Academic training focused on systematics, evolution, and biogeography of lycophytes and ferns, with an emphasis on the Gleicheniaceae family. He has experience in phylogenomics, molecular biology, cytogenetics, species distribution modeling, and biogeography. His research line involves exploring the diversity, evolution, and biogeography of vascular plants, especially within the context of lycophytes and ferns.
-        </div>
-      </div>
-    </div>
 
     <div class="team-member">
       <div class="team-photo-container">
