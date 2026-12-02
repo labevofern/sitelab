@@ -893,12 +893,10 @@
     <script>
         try {
             const savedTheme = localStorage.getItem('site-theme');
-            if (savedTheme ? savedTheme === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches) {
+            if (savedTheme === 'light') {
                 document.body.classList.add('light-mode');
             }
-        } catch (error) {
-            if (window.matchMedia('(prefers-color-scheme: light)').matches) document.body.classList.add('light-mode');
-        }
+        } catch (error) {}
     </script>
     <header>
         <img src="imagens/capa_lab.png" alt="Fern Logo" class="logo">
@@ -1726,7 +1724,7 @@ paraphyly of <i>Sticherus</i> as defined so far, while ensuring nomenclatural st
       try { localStorage.setItem('site-theme', mode); } catch(e){}
     };
     let saved = null; try { saved = localStorage.getItem('site-theme'); } catch(e){}
-    if (saved) applyTheme(saved); else applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    if (saved) applyTheme(saved); else applyTheme('dark');
     themeToggle.addEventListener('click', () => applyTheme(body.classList.contains('light-mode') ? 'dark' : 'light'));
     themeToggle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); themeToggle.click(); } });
   });

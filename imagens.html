@@ -659,12 +659,10 @@
     <script>
         try {
             const savedTheme = localStorage.getItem('site-theme');
-            if (savedTheme ? savedTheme === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches) {
+            if (savedTheme === 'light') {
                 document.body.classList.add('light-mode');
             }
-        } catch (error) {
-            if (window.matchMedia('(prefers-color-scheme: light)').matches) document.body.classList.add('light-mode');
-        }
+        } catch (error) {}
     </script>
     <header>
         <img src="imagens/capa_lab.png" alt="Fern and Lycophyte Evolution Lab" class="logo">
@@ -935,7 +933,7 @@
 
             let savedTheme = null;
             try { savedTheme = localStorage.getItem('site-theme'); } catch (error) { /* Storage may be unavailable. */ }
-            applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+            applyTheme(savedTheme || 'dark');
             themeToggle.addEventListener('click', () => applyTheme(body.classList.contains('light-mode') ? 'dark' : 'light'));
 
             function updateGallery() {

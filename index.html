@@ -708,12 +708,10 @@
     <script>
         try {
             const savedTheme = localStorage.getItem('site-theme');
-            if (savedTheme ? savedTheme === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches) {
+            if (savedTheme === 'light') {
                 document.body.classList.add('light-mode');
             }
-        } catch (error) {
-            if (window.matchMedia('(prefers-color-scheme: light)').matches) document.body.classList.add('light-mode');
-        }
+        } catch (error) {}
     </script>
     <!-- # Cabeçalho com logo e título -->
     <header>
@@ -909,8 +907,7 @@
             if (saved) {
                 applyTheme(saved);
             } else {
-                const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-                applyTheme(prefersLight ? 'light' : 'dark');
+                applyTheme('dark');
             }
 
             // Clique no botão alterna o tema

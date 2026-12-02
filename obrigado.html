@@ -147,12 +147,10 @@
     <script>
         try {
             const savedTheme = localStorage.getItem('site-theme');
-            if (savedTheme ? savedTheme === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches) {
+            if (savedTheme === 'light') {
                 document.body.classList.add('light-mode');
             }
-        } catch (error) {
-            if (window.matchMedia('(prefers-color-scheme: light)').matches) document.body.classList.add('light-mode');
-        }
+        } catch (error) {}
     </script>
     <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Ativar modo claro" title="Switch between light/dark mode">
         <i class="fas fa-moon" aria-hidden="true"></i>
@@ -187,7 +185,7 @@
 
             let savedTheme = null;
             try { savedTheme = localStorage.getItem('site-theme'); } catch (error) {}
-            applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+            applyTheme(savedTheme || 'dark');
             themeToggle.addEventListener('click', () => applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light'));
 
             let seconds = 5;
